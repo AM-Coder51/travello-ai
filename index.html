@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travello — Escape the Ordinary | Premium AI-Powered Travel Planning</title>
+    <meta name="description" content="Immerse yourself in Travello. Use our intelligent AI companion, Planeyy, to generate personalized luxury travel itineraries, discover hidden gems, and escape the ordinary.">
+    <!-- Google Fonts: Playfair Display (Luxury Serif) & Outfit (Modern Clean Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Outfit:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Vector Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Floating Glassmorphism Navbar -->
+    <nav class="floating-navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand-logo">
+                <span class="logo-text">Travello</span>
+            </a>
+            <div class="nav-links-wrapper" id="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-link active">Home</a></li>
+                    <li><a href="#destinations" class="nav-link">Destinations</a></li>
+                    <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                    <li><a href="#planzz" class="nav-link highlight-link">Planzz</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#faq" class="nav-link">FAQ</a></li>
+                </ul>
+            </div>
+            <button class="mobile-toggle" aria-label="Toggle Menu" id="mobile-toggle-btn">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Fullscreen Cinematic Hero Section with Gallery Slideshow -->
+    <section class="hero-section" id="home">
+        <!-- Background Slider -->
+        <div class="hero-slider">
+            <div class="slide active" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.55)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80');" data-title="Tropical Escape" data-desc="White sands, crystal waters, and absolute tranquility."></div>
+            <div class="slide" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.55)), url('https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1920&q=80');" data-title="Alpine Peak" data-desc="Soar above the clouds on dramatic snow-capped summits."></div>
+            <div class="slide" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.55)), url('https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1920&q=80');" data-title="Luxury Sanctuary" data-desc="Unwind in world-class architecture engineered for peace."></div>
+            <div class="slide" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.55)), url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1920&q=80');" data-title="Forest Retreat" data-desc="Reclaim your wildness deep in centuries-old redwood canopy."></div>
+            <div class="slide" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.55)), url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1920&q=80');" data-title="Vintage Travels" data-desc="Relive classic exploration with an modern elegant twist."></div>
+        </div>
+
+        <!-- Slider Controls -->
+        <div class="slider-controls">
+            <button class="slider-btn prev-slide" id="hero-prev"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="slider-dots" id="hero-dots"></div>
+            <button class="slider-btn next-slide" id="hero-next"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+        <!-- Centered Glassmorphism Card -->
+        <div class="hero-content-card">
+            <h1 class="hero-title animate-text">Escape the Ordinary.</h1>
+            <p class="hero-subtitle animate-text-delay">Your AI-powered travel companion for personalized journeys, smart itineraries, and unforgettable experiences.</p>
+            
+            <div class="hero-ctas animate-text-delay">
+                <a href="#planzz" class="btn btn-primary"><i class="fa-solid fa-wand-magic-sparkles"></i> Plan Your Journey</a>
+                <a href="#destinations" class="btn btn-secondary"><i class="fa-solid fa-compass"></i> Explore Destinations</a>
+            </div>
+
+            <!-- Floating Search bar inside Hero -->
+            <div class="hero-search-bar animate-text-delay">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Where is your soul whispering to go?" id="hero-quick-search">
+                <button class="search-submit" id="hero-search-btn">Discover</button>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <span class="scroll-text">Scroll to explore</span>
+            <div class="mouse-icon">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Section: AI Trip Planner ("Planzz") -->
+    <section class="planzz-section" id="planzz">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tagline">The Art of Smart Travel</span>
+                <h2 class="section-title">Design Your Escape with "Planzz"</h2>
+                <p class="section-subtitle">Fine-tune your travel details. Our premium AI generator crafts detailed routes, curated hotels, budget charts, and custom excursions instantly.</p>
+            </div>
+
+            <div class="planner-layout">
+                <!-- Inputs Column (Left) -->
+                <div class="planner-controls-card glass-card">
+                    <h3 class="controls-heading"><i class="fa-solid fa-sliders"></i> Parameters</h3>
+                    
+                    <div class="control-group">
+                        <label for="planner-destination" class="control-label">Where to go?</label>
+                        <div class="select-wrapper">
+                            <select id="planner-destination" class="control-input">
+                                <option value="amalfi">Amalfi Coast, Italy</option>
+                                <option value="kyoto">Kyoto & Nara, Japan</option>
+                                <option value="swiss">Swiss Alps & Zermatt, Switzerland</option>
+                                <option value="bali">Ubud & Nusa, Bali</option>
+                                <option value="patagonia">Patagonia & Torres del Paine, Chile</option>
+                                <option value="santorini">Santorini & Oia, Greece</option>
+                                <option value="goa">Goa, India</option>
+                                <option value="manali">Manali, India</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="label-with-value">
+                            <label for="planner-budget" class="control-label">Total Budget Estimate</label>
+                            <span class="control-value" id="budget-val">$6,500</span>
+                        </div>
+                        <input type="range" id="planner-budget" min="1500" max="25000" step="500" value="6500" class="slider-input">
+                        <div class="slider-markers">
+                            <span>$1,500</span>
+                            <span>$12,000</span>
+                            <span>$25,000</span>
+                        </div>
+                    </div>
+
+                    <div class="row-grid-2">
+                        <div class="control-group">
+                            <label class="control-label">Travelers</label>
+                            <div class="stepper">
+                                <button type="button" class="step-btn" id="adult-dec">-</button>
+                                <span class="step-value" id="adult-count">2</span>
+                                <button type="button" class="step-btn" id="adult-inc">+</button>
+                            </div>
+                            <span class="sub-label">Adults</span>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">&nbsp;</label>
+                            <div class="stepper">
+                                <button type="button" class="step-btn" id="child-dec">-</button>
+                                <span class="step-value" id="child-count">2</span>
+                                <button type="button" class="step-btn" id="child-inc">+</button>
+                            </div>
+                            <span class="sub-label">Children</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="label-with-value">
+                            <label for="planner-duration" class="control-label">Duration</label>
+                            <span class="control-value" id="duration-val">7 Days</span>
+                        </div>
+                        <input type="range" id="planner-duration" min="3" max="14" step="1" value="7" class="slider-input">
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label">Luxury Level</label>
+                        <div class="luxury-selection">
+                            <button type="button" class="luxury-btn" data-level="eco">
+                                <i class="fa-solid fa-leaf"></i> Eco Luxury
+                            </button>
+                            <button type="button" class="luxury-btn active" data-level="premium">
+                                <i class="fa-solid fa-crown"></i> Premium
+                            </button>
+                            <button type="button" class="luxury-btn" data-level="signature">
+                                <i class="fa-solid fa-gem"></i> Signature
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label">Mood & Vibe</label>
+                        <div class="mood-chips">
+                            <button type="button" class="mood-chip active" data-mood="relaxing">Relaxing</button>
+                            <button type="button" class="mood-chip" data-mood="adventurous">Adventurous</button>
+                            <button type="button" class="mood-chip" data-mood="romantic">Romantic</button>
+                            <button type="button" class="mood-chip" data-mood="family">Family-Friendly</button>
+                            <button type="button" class="mood-chip" data-mood="nature">Nature Escape</button>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label">Interests & Activities</label>
+                        <div class="interests-grid">
+                            <label class="interest-checkbox">
+                                <input type="checkbox" checked id="interest-wellness">
+                                <span><i class="fa-solid fa-spa"></i> Wellness</span>
+                            </label>
+                            <label class="interest-checkbox">
+                                <input type="checkbox" checked id="interest-gastronomy">
+                                <span><i class="fa-solid fa-utensils"></i> Gastronomy</span>
+                            </label>
+                            <label class="interest-checkbox">
+                                <input type="checkbox" id="interest-hiking">
+                                <span><i class="fa-solid fa-person-hiking"></i> Hiking</span>
+                            </label>
+                            <label class="interest-checkbox">
+                                <input type="checkbox" checked id="interest-history">
+                                <span><i class="fa-solid fa-monument"></i> Historic Sites</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary w-full" id="btn-generate-itinerary">
+                        <i class="fa-solid fa-rotate"></i> Recalculate Itinerary
+                    </button>
+                </div>
+
+                <!-- Results Output Column (Right) -->
+                <div class="planner-output-card glass-card">
+                    <!-- Tabs for output views -->
+                    <div class="output-tabs">
+                        <button class="tab-btn active" data-tab="itinerary"><i class="fa-solid fa-calendar-days"></i> Itinerary</button>
+                        <button class="tab-btn" data-tab="accommodation"><i class="fa-solid fa-hotel"></i> Stays</button>
+                        <button class="tab-btn" data-tab="budget"><i class="fa-solid fa-chart-pie"></i> Cost Breakdown</button>
+                        <button class="tab-btn" data-tab="essentials"><i class="fa-solid fa-cloud-sun"></i> Weather & Packing</button>
+                    </div>
+
+                    <!-- TAB: ITINERARY -->
+                    <div class="tab-content active" id="tab-itinerary">
+                        <div class="itinerary-summary">
+                            <div class="summary-details">
+                                <h4 id="itinerary-title">Amalfi Coast Luxury Escape</h4>
+                                <p class="meta" id="itinerary-meta"><i class="fa-solid fa-compass"></i> 7 Days &bull; 4 Guests &bull; Premium Mood</p>
+                            </div>
+                            <span class="price-pill" id="itinerary-price-pill">$6,200</span>
+                        </div>
+
+                        <!-- Interactive Accordion Timeline -->
+                        <div class="timeline-container" id="itinerary-days-container">
+                            <!-- Dynamic Day Cards generated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- TAB: ACCOMMODATION -->
+                    <div class="tab-content" id="tab-accommodation">
+                        <h4 class="sub-tab-title">Recommended Premium Lodging</h4>
+                        <p class="sub-tab-desc">Selected specifically to align with your luxury expectations and location requirements.</p>
+                        
+                        <div class="stays-list" id="accommodation-container">
+                            <!-- Dynamic Hotel Cards generated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- TAB: BUDGET -->
+                    <div class="tab-content" id="tab-budget">
+                        <h4 class="sub-tab-title">Smart Cost Allocation</h4>
+                        <p class="sub-tab-desc">A precise AI-generated breakdown of where your funds are allocated based on active selections.</p>
+                        
+                        <div class="budget-chart-container">
+                            <div class="pie-chart-placeholder">
+                                <div class="chart-rings">
+                                    <div class="ring hotels" style="--percent: 45;"></div>
+                                    <div class="ring food" style="--percent: 20;"></div>
+                                    <div class="ring flights" style="--percent: 25;"></div>
+                                    <div class="ring activities" style="--percent: 10;"></div>
+                                </div>
+                                <div class="chart-center">
+                                    <span class="total-label">Total Est.</span>
+                                    <span class="total-amount" id="budget-breakdown-total">$6,200</span>
+                                </div>
+                            </div>
+                            
+                            <div class="chart-legend">
+                                <div class="legend-item">
+                                    <span class="bullet" style="background: var(--forest-green);"></span>
+                                    <span class="name">Accommodations (45%)</span>
+                                    <span class="val" id="b-val-hotels">$2,790</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="bullet" style="background: var(--muted-sage);"></span>
+                                    <span class="name">Flights & Private Transfers (25%)</span>
+                                    <span class="val" id="b-val-flights">$1,550</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="bullet" style="background: var(--muted-gold);"></span>
+                                    <span class="name">Gastronomy & Dining (20%)</span>
+                                    <span class="val" id="b-val-food">$1,240</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="bullet" style="background: var(--earthy-brown);"></span>
+                                    <span class="name">Private Excursions & Spa (10%)</span>
+                                    <span class="val" id="b-val-activities">$620</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB: WEATHER & PACKING -->
+                    <div class="tab-content" id="tab-essentials">
+                        <div class="essentials-grid">
+                            <div class="weather-card-lite">
+                                <h5>Seasonal Insights</h5>
+                                <div class="weather-visual">
+                                    <i class="fa-solid fa-cloud-sun weather-icon" id="weather-icon"></i>
+                                    <div>
+                                        <span class="temp" id="weather-temp">24°C</span>
+                                        <span class="desc" id="weather-desc">Sunny & Delightful breeze</span>
+                                    </div>
+                                </div>
+                                <p class="recommendation" id="weather-advice">Perfect time for beach excursions, sunset sails, and dining outdoors under lemon canopies.</p>
+                            </div>
+
+                            <div class="packing-checklist">
+                                <h5>Curated AI Packing List</h5>
+                                <ul class="packing-list" id="packing-container">
+                                    <li><i class="fa-regular fa-square-check"></i> Breathable linen attire & resortwear</li>
+                                    <li><i class="fa-regular fa-square-check"></i> Elegant dinner wear for cliffside dining</li>
+                                    <li><i class="fa-regular fa-square"></i> Sun-shielding hat & eco-friendly screen</li>
+                                    <li><i class="fa-regular fa-square"></i> Premium walking shoes for ancient paved streets</li>
+                                    <li><i class="fa-regular fa-square"></i> Swimwear and light jacket for wind on private yacht</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive World Map Section -->
+    <section class="map-section" id="map-area">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tagline">Visual Exploration</span>
+                <h2 class="section-title">Interactive Luxury Map</h2>
+                <p class="section-subtitle">Click the glowing nodes to preview iconic escapes, weather conditions, cost projections, and quick-load destinations directly into the planner.</p>
+            </div>
+
+            <div class="map-wrapper">
+                <!-- Stylized SVG World Map -->
+                <div class="world-map-svg-container">
+                    <svg viewBox="0 0 1000 500" class="world-svg" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Abstract land masses -->
+                        <path d="M150 120 Q 200 80 250 110 T 300 130 T 260 220 T 180 200 Z" class="map-land" />
+                        <path d="M120 250 Q 150 300 160 380 T 180 430 T 150 450 T 100 350 Z" class="map-land" />
+                        <path d="M430 100 Q 480 80 550 110 T 600 130 T 560 170 T 480 220 T 430 160 Z" class="map-land" />
+                        <path d="M420 220 Q 450 250 490 230 T 530 260 T 510 320 T 450 300 Z" class="map-land" />
+                        <path d="M680 120 Q 750 90 820 110 T 880 150 T 840 220 T 780 280 T 700 240 Z" class="map-land" />
+                        <path d="M780 320 Q 820 350 850 410 T 820 440 T 750 400 T 720 350 Z" class="map-land" />
+                        
+                        <!-- Connecting dotted lines -->
+                        <path d="M220 150 Q 380 140 480 130" class="map-route-line" />
+                        <path d="M480 130 Q 640 180 780 170" class="map-route-line" />
+                        
+                        <!-- Glowing interactive Hotspot coordinate buttons -->
+                        <!-- Santorini -->
+                        <g class="map-hotspot" data-id="santorini" transform="translate(500, 155)">
+                            <circle class="hotspot-pulse" r="12" />
+                            <circle class="hotspot-core" r="5" />
+                        </g>
+                        <!-- Amalfi -->
+                        <g class="map-hotspot" data-id="amalfi" transform="translate(485, 145)">
+                            <circle class="hotspot-pulse" r="12" />
+                            <circle class="hotspot-core" r="5" />
+                        </g>
+                        <!-- Swiss Alps -->
+                        <g class="map-hotspot" data-id="swiss" transform="translate(475, 125)">
+                            <circle class="hotspot-pulse" r="12" />
+                            <circle class="hotspot-core" r="5" />
+                        </g>
+                        <!-- Kyoto -->
+                        <g class="map-hotspot" data-id="kyoto" transform="translate(800, 160)">
+                            <circle class="hotspot-pulse" r="12" />
+                            <circle class="hotspot-core" r="5" />
+                        </g>
+                        <!-- Bali -->
+                        <g class="map-hotspot" data-id="bali" transform="translate(780, 260)">
+                            <circle class="hotspot-pulse" r="12" />
+                            <circle class="hotspot-core" r="5" />
+                        </g>
+                        <!-- Patagonia -->
+                        <g class="map-hotspot" data-id="patagonia" transform="translate(260, 390)">
+                            <circle class="hotspot-pulse" r="12" />
+                            <circle class="hotspot-core" r="5" />
+                        </g>
+                    </svg>
+
+                    <!-- Absolute Map Popovers (Floating Details modal) -->
+                    <div class="map-popover glass-card" id="map-popover">
+                        <button class="popover-close" id="map-popover-close"><i class="fa-solid fa-xmark"></i></button>
+                        <div class="popover-image" id="pop-img" style="background-image: url('');"></div>
+                        <div class="popover-body">
+                            <h4 id="pop-title">Amalfi Coast, Italy</h4>
+                            <div class="popover-stats">
+                                <span><i class="fa-solid fa-cloud-sun text-gold"></i> <span id="pop-weather">24°C</span></span>
+                                <span><i class="fa-solid fa-tag text-gold"></i> <span id="pop-price">$6,200 avg</span></span>
+                            </div>
+                            <p class="popover-text" id="pop-desc">Elegant terraced lemon orchards, cliffside pastel houses, and calm turquoise waters.</p>
+                            <div class="popover-bullets" id="pop-attractions">
+                                <span>Positano sunset sail</span>
+                                <span>Limoncello garden tasting</span>
+                                <span>Ravello mountain villas</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm w-full" id="btn-map-load-planner">
+                                <i class="fa-solid fa-circle-arrow-down"></i> Load Destination into Planner
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Grid Section -->
+    <section class="destinations-section" id="destinations">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tagline">Curated Escapes</span>
+                <h2 class="section-title">Wanderlust Collections</h2>
+                <p class="section-subtitle">Drawn from high-fashion luxury travel, editorial journals, and unique drone perspectives.</p>
+            </div>
+
+            <!-- Category Filters -->
+            <div class="category-filters">
+                <button class="filter-btn active" data-category="all">All Collection</button>
+                <button class="filter-btn" data-category="tropical">Tropical Paradise</button>
+                <button class="filter-btn" data-category="mountain">Mountain Escapes</button>
+                <button class="filter-btn" data-category="luxury">Luxury Resorts</button>
+                <button class="filter-btn" data-category="gems">Hidden Gems</button>
+                <button class="filter-btn" data-category="nature">Nature Retreats</button>
+            </div>
+
+            <!-- Destinations Cards Grid -->
+            <div class="destinations-grid">
+                <!-- Card 1 -->
+                <div class="destination-card" data-category="tropical luxury">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80');">
+                        <span class="card-tag">Luxury Paradise</span>
+                    </div>
+                    <div class="card-content">
+                        <h4 class="card-location"><i class="fa-solid fa-location-dot"></i> Bora Bora, French Polynesia</h4>
+                        <p class="card-desc">Floating overwater villas, azure lagoons, and coral sandbar private dinners beneath volcanoes.</p>
+                        <a href="#planzz" class="card-action-link" onclick="loadDestinationToUI('bali')">Explore via AI Planner <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="destination-card" data-category="mountain nature">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=600&q=80');">
+                        <span class="card-tag">Alpine Retreat</span>
+                    </div>
+                    <div class="card-content">
+                        <h4 class="card-location"><i class="fa-solid fa-location-dot"></i> Swiss Alps, Switzerland</h4>
+                        <p class="card-desc">Pristine snowcapped heights, iconic wooden châteaux, private cable cars, and thermal outdoor spas.</p>
+                        <a href="#planzz" class="card-action-link" onclick="loadDestinationToUI('swiss')">Explore via AI Planner <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="destination-card" data-category="luxury tropical">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=600&q=80');">
+                        <span class="card-tag">Ultra Luxury Resort</span>
+                    </div>
+                    <div class="card-content">
+                        <h4 class="card-location"><i class="fa-solid fa-location-dot"></i> Amalfi Coast, Italy</h4>
+                        <p class="card-desc">Perched cliffside boutique hotels, yacht charters, lemons, and sunset coastal drives.</p>
+                        <a href="#planzz" class="card-action-link" onclick="loadDestinationToUI('amalfi')">Explore via AI Planner <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="destination-card" data-category="gems nature">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=600&q=80');">
+                        <span class="card-tag">Hidden Gem</span>
+                    </div>
+                    <div class="card-content">
+                        <h4 class="card-location"><i class="fa-solid fa-location-dot"></i> Kyoto Bamboo Forests, Japan</h4>
+                        <p class="card-desc">Quiet historic temples, meditative zen rock gardens, traditional ryokans, and matcha ceremonies.</p>
+                        <a href="#planzz" class="card-action-link" onclick="loadDestinationToUI('kyoto')">Explore via AI Planner <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="destination-card" data-category="nature mountain">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80');">
+                        <span class="card-tag">Wild Nature</span>
+                    </div>
+                    <div class="card-content">
+                        <h4 class="card-location"><i class="fa-solid fa-location-dot"></i> Patagonia, Chile</h4>
+                        <p class="card-desc">Glistening colossal glaciers, deep valleys, majestic jagged peaks, and wild luxury yurts.</p>
+                        <a href="#planzz" class="card-action-link" onclick="loadDestinationToUI('patagonia')">Explore via AI Planner <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="destination-card" data-category="gems tropical">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=600&q=80');">
+                        <span class="card-tag">Quiet Gem</span>
+                    </div>
+                    <div class="card-content">
+                        <h4 class="card-location"><i class="fa-solid fa-location-dot"></i> Ubud Sanctuary, Bali</h4>
+                        <p class="card-desc">Pristine terraced rice fields, private pool forest villas, wellness resorts, and organic cafes.</p>
+                        <a href="#planzz" class="card-action-link" onclick="loadDestinationToUI('bali')">Explore via AI Planner <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel Packages Section -->
+    <section class="packages-section" id="packages">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tagline">Curated AI Offerings</span>
+                <h2 class="section-title">All-Inclusive Travel Packages</h2>
+                <p class="section-subtitle">Meticulously bundled travel arrangements, designed by AI to balance cost, luxury and authentic activities.</p>
+            </div>
+
+            <!-- Horizontal Scrolling Layout -->
+            <div class="packages-horizontal-scroll">
+                <!-- Package 1 -->
+                <div class="package-horizontal-card glass-card">
+                    <div class="p-card-image" style="background-image: url('https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="p-card-body">
+                        <div class="p-meta">
+                            <span class="badge luxury-badge"><i class="fa-solid fa-gem"></i> Signature Tier</span>
+                            <span class="badge duration-badge"><i class="fa-solid fa-calendar"></i> 7 Days</span>
+                        </div>
+                        <h3 class="p-title">Amalfi Riviera Private Signature</h3>
+                        <p class="p-desc">Our finest offering. Private cliffside lodging at Le Sirenuse, personal chef tasting, private yacht tour to Capri, and luxury sportscar rental.</p>
+                        <div class="p-footer">
+                            <div class="p-pricing">
+                                <span class="amount">$9,800</span>
+                                <span class="label">/ per couple</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm" onclick="loadDestinationToUI('amalfi')">Select Package</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Package 2 -->
+                <div class="package-horizontal-card glass-card">
+                    <div class="p-card-image" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="p-card-body">
+                        <div class="p-meta">
+                            <span class="badge eco-badge"><i class="fa-solid fa-leaf"></i> Eco Luxury</span>
+                            <span class="badge duration-badge"><i class="fa-solid fa-calendar"></i> 6 Days</span>
+                        </div>
+                        <h3 class="p-title">Ubud Rice Terrace Wellness Escape</h3>
+                        <p class="p-desc">Settle in luxury ecological villas in the heart of nature. Included daily yoga sessions, private spa, botanical meals, and organic market tours.</p>
+                        <div class="p-footer">
+                            <div class="p-pricing">
+                                <span class="amount">$3,400</span>
+                                <span class="label">/ per person</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm" onclick="loadDestinationToUI('bali')">Select Package</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Package 3 -->
+                <div class="package-horizontal-card glass-card">
+                    <div class="p-card-image" style="background-image: url('https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="p-card-body">
+                        <div class="p-meta">
+                            <span class="badge family-badge"><i class="fa-solid fa-people-group"></i> Family Premium</span>
+                            <span class="badge duration-badge"><i class="fa-solid fa-calendar"></i> 8 Days</span>
+                        </div>
+                        <h3 class="p-title">Swiss Peak Adventure Classic</h3>
+                        <p class="p-desc">Ideal for families. Luxury wooden chalet, direct private lift access, kids mountain activity academy, cheese fondue classes, and glacier express tours.</p>
+                        <div class="p-footer">
+                            <div class="p-pricing">
+                                <span class="amount">$6,900</span>
+                                <span class="label">/ family of 4</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm" onclick="loadDestinationToUI('swiss')">Select Package</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hidden Gems Section -->
+    <section class="gems-section" id="hidden-gems">
+        <div class="section-container">
+            <div class="gems-layout">
+                <div class="gems-content-side">
+                    <span class="section-tagline">Off the Beaten Path</span>
+                    <h2 class="section-title">Whispering Secret Corners</h2>
+                    <p class="section-desc">There is a silent travel landscape that standard tourism misses. We curate remote, tranquil destinations with cinematic vintage charm. Places where the modern rush stands still and pure connection begins.</p>
+                    
+                    <div class="gem-points">
+                        <div class="gem-point">
+                            <i class="fa-solid fa-map-pin gem-icon"></i>
+                            <div>
+                                <h5>Furore Fiord, Italy</h5>
+                                <p>A tiny secret beach tucked between steep cliffs along the Amalfi coast, spanned by a stunning high arched stone bridge.</p>
+                            </div>
+                        </div>
+                        <div class="gem-point">
+                            <i class="fa-solid fa-map-pin gem-icon"></i>
+                            <div>
+                                <h5>Giouji Moss Temple, Japan</h5>
+                                <p>A forgotten, silent green moss garden sanctuary in Kyoto, completely sheltered beneath elegant bamboo leaves.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gems-visual-side">
+                    <!-- Overlapping polaroid cards for vintage luxury editorial feel -->
+                    <div class="polaroid-wrapper">
+                        <div class="polaroid-card c1">
+                            <div class="polaroid-img" style="background-image: url('https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=500&q=80');"></div>
+                            <span class="polaroid-caption">Furore Hidden Arch</span>
+                        </div>
+                        <div class="polaroid-card c2">
+                            <div class="polaroid-img" style="background-image: url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=500&q=80');"></div>
+                            <span class="polaroid-caption">Silent Moss Sanctuary</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section (Pinterest Masonry) -->
+    <section class="gallery-section" id="gallery">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tagline">Visual Diary</span>
+                <h2 class="section-title">The Travello Cinematic Log</h2>
+                <p class="section-subtitle">A Pinterest-style visual diary capturing organic textures, atmospheric lighting, and pristine environments.</p>
+            </div>
+
+            <div class="masonry-gallery">
+                <div class="masonry-item">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80" alt="Ocean Breeze">
+                    <div class="item-overlay">
+                        <h4>Quiet Shores</h4>
+                        <span>Tropical Retreat</span>
+                    </div>
+                </div>
+                <div class="masonry-item tall">
+                    <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=500&q=80" alt="Mountain Drone">
+                    <div class="item-overlay">
+                        <h4>Misty Heights</h4>
+                        <span>Alpine Escapes</span>
+                    </div>
+                </div>
+                <div class="masonry-item">
+                    <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=500&q=80" alt="Resort Pool">
+                    <div class="item-overlay">
+                        <h4>Sunken Sanctuary</h4>
+                        <span>Luxury Resorts</span>
+                    </div>
+                </div>
+                <div class="masonry-item tall">
+                    <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=500&q=80" alt="Forest Canopy">
+                    <div class="item-overlay">
+                        <h4>Redwood Cathedrals</h4>
+                        <span>Nature Escape</span>
+                    </div>
+                </div>
+                <div class="masonry-item">
+                    <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=500&q=80" alt="Vintage Bags">
+                    <div class="item-overlay">
+                        <h4>Vintage Nostalgia</h4>
+                        <span>Classic Moments</span>
+                    </div>
+                </div>
+                <div class="masonry-item">
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=500&q=80" alt="Chilean Lake">
+                    <div class="item-overlay">
+                        <h4>The Glacial Mind</h4>
+                        <span>Patagonia Wilderness</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="testimonial-section" id="testimonials">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tagline">Realized Dreams</span>
+                <h2 class="section-title">Stories from the Discerning</h2>
+                <p class="section-subtitle">Real experiences shared by traveler families and couples who designed their retreats with Planeyy.</p>
+            </div>
+
+            <div class="testimonial-grid">
+                <!-- Card 1 -->
+                <div class="testimonial-card glass-card">
+                    <div class="t-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="t-text">"We wanted a summer escape for our family of four that balanced alpine adventures for the kids with wellness for us. Planeyy custom-designed an 8-day chalet package in Switzerland. The routes were perfectly optimized and hotels felt like boutique sanctuaries."</p>
+                    <div class="t-author">
+                        <div class="t-avatar" style="background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80');"></div>
+                        <div>
+                            <h5 class="t-name">Eleanor & Julian Vance</h5>
+                            <span class="t-sub">Family Travelers &bull; Zurich & Zermatt</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="testimonial-card glass-card">
+                    <div class="t-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="t-text">"As absolute gastronomes, we were skeptical of AI restaurant choices. Yet Planeyy guided us to an incredibly intimate family lemon estate and a secret cove restaurant in Positano that weren't in standard books. It was romantic, peaceful and completely stress-free."</p>
+                    <div class="t-author">
+                        <div class="t-avatar" style="background-image: url('https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150&q=80');"></div>
+                        <div>
+                            <h5 class="t-name">Dr. Mateo Rossi</h5>
+                            <span class="t-sub">Couples Getaway &bull; Amalfi Riviera</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="section-container">
+            <div class="about-grid">
+                <div class="about-editorial-frame">
+                    <div class="main-img" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="sub-img" style="background-image: url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=400&q=80');"></div>
+                </div>
+                
+                <div class="about-content">
+                    <span class="section-tagline">Our Philosophy</span>
+                    <h2 class="about-heading">escape the ordinary.</h2>
+                    <p class="about-text">Travello is a boutique integration of high-end travel journalism and advanced artificial intelligence, engineered to transform travel design from stressful logistical mapping into a calm, evocative experience of luxury discovery.</p>
+                    
+                    <p class="about-text">We believe in travel that awakens. Our companion agent, **Planeyy**, acts as a seasoned concierge, blending quantitative cost estimates and optimized routes with qualitative mood aesthetics, secret local pathways, and historic storytelling.</p>
+                    
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <span class="feat-num">01</span>
+                            <div>
+                                <h5>Sophisticated Curation</h5>
+                                <p>Every recommendation is continuously cross-verified for high aesthetic and safety standards.</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <span class="feat-num">02</span>
+                            <div>
+                                <h5>Fluid Refinement</h5>
+                                <p>Recalculate and fine-tune your parameters dynamically. Custom adapt to any passenger count or climate instantly.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section class="faq-section" id="faq">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tagline">Intellectual Assistance</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Have questions about Planeyy's computational capabilities or booking? We have detailed answers.</p>
+            </div>
+
+            <div class="faq-accordion-container">
+                <!-- FAQ 1 -->
+                <div class="faq-card glass-card">
+                    <button class="faq-trigger">
+                        <span>How does Planeyy work?</span>
+                        <i class="fa-solid fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-content">
+                        <p>Planeyy utilizes deep generative travel graphs paired with active weather APIs, local expert logs, and real-time flight metrics. It synthesizes parameters such as luxury tier, passenger group composition, interest checklist, and total budget cap to compile cohesive day-by-day itineraries, complete with localized lodging, transfers, and specific dining suggestions.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-card glass-card">
+                    <button class="faq-trigger">
+                        <span>Can I customize my itinerary?</span>
+                        <i class="fa-solid fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-content">
+                        <p>Yes. Simply modify the controls in the "Planzz" layout (such as duration sliders, traveler tallies, mood chips, or interest parameters) and press "Recalculate". You can also converse directly with the "Planeyy" floating chatbot, requesting specific substitutions (e.g. "replace Day 3 hiking with a cooking masterclass"), and watch the visual itinerary update in real time.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-card glass-card">
+                    <button class="faq-trigger">
+                        <span>Does Travello support family trips?</span>
+                        <i class="fa-solid fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-content">
+                        <p>Absolutely. Planeyy contains dedicated routing templates for child-safety, slow-paced family dining, educational historic excursions, and multi-bedroom luxury chalets. When you specify a traveler count that includes children, the algorithm filters out extreme-sport itineraries and prioritizes highly rated family boutique resorts.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-card glass-card">
+                    <button class="faq-trigger">
+                        <span>Can I modify my budget later?</span>
+                        <i class="fa-solid fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-content">
+                        <p>Yes, at any time. Simply drag the Total Budget range slider in the Planzz panel. The AI instantly recalibrates accommodations (shifting from signatures villas to boutique eco-resorts), private versus shared transfers, and changes dining recommendations from Michelin-starred sanctuaries to highly-rated local trattorias or street food gems.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="faq-card glass-card">
+                    <button class="faq-trigger">
+                        <span>Are hotel recommendations AI-generated?</span>
+                        <i class="fa-solid fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-content">
+                        <p>They are computationally synthesized and curated. Our team maintains a strict repository of highly-rated premium properties worldwide (selected for design aesthetics, historical value, and reviews). The AI selects and matches these premium properties to your active parameters, ensuring reliability and luxurious comfort.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="section-container footer-grid">
+            <div class="footer-brand-column">
+                <span class="footer-logo">Travello</span>
+                <p class="footer-tagline">“Escape the Ordinary.”</p>
+                <p class="footer-brand-desc">A premium modern AI travel companion providing curated luxury itineraries and editorial travel narratives.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links-column">
+                <h5>Destinations</h5>
+                <ul>
+                    <li><a href="#planzz" onclick="loadDestinationToUI('amalfi')">Amalfi Riviera, Italy</a></li>
+                    <li><a href="#planzz" onclick="loadDestinationToUI('kyoto')">Kyoto Zen Temples, Japan</a></li>
+                    <li><a href="#planzz" onclick="loadDestinationToUI('swiss')">Swiss Alpine Heights</a></li>
+                    <li><a href="#planzz" onclick="loadDestinationToUI('bali')">Ubud Sanctuary, Bali</a></li>
+                    <li><a href="#planzz" onclick="loadDestinationToUI('patagonia')">Patagonia Glaciers</a></li>
+                    <li><a href="#planzz" onclick="loadDestinationToUI('goa')">Goa Beaches, India</a></li>
+                    <li><a href="#planzz" onclick="loadDestinationToUI('manali')">Manali Alpine Valley, India</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-column">
+                <h5>The App</h5>
+                <ul>
+                    <li><a href="#planzz">Planzz AI Planner</a></li>
+                    <li><a href="#about">About Our Science</a></li>
+                    <li><a href="#testimonials">Discerning Stories</a></li>
+                    <li><a href="#gallery">Travel Diaries</a></li>
+                    <li><a href="#faq">Help & FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-subscribe-column">
+                <h5>Subscribe to Whispers</h5>
+                <p>Receive occasional, elegant luxury journals detailing secret destinations, off-grid eco-lodges, and seasonal insights.</p>
+                <form class="subscribe-form" onsubmit="event.preventDefault(); alert('Welcome to the Travello Whispers List. Keep an eye on your inbox.');">
+                    <input type="email" placeholder="Your email address" required aria-label="Email address">
+                    <button type="submit" class="btn btn-primary btn-sm">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Travello Inc. All rights reserved. Designed for the sophisticated explorer.</p>
+            <div class="legal-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating AI Chatbot Assistant "Planeyy" -->
+    <div class="chatbot-floating-wrapper" id="planeyy-bot">
+        <!-- Circular Breathing Button -->
+        <button class="chatbot-trigger-btn" id="planeyy-trigger" aria-label="Open Planeyy travel assistant">
+            <span class="trigger-glow"></span>
+            <i class="fa-solid fa-wand-magic-sparkles bot-icon"></i>
+            <span class="bot-label">Ask Planeyy</span>
+        </button>
+
+        <!-- Conversational Glassmorphism Panel -->
+        <div class="chatbot-panel glass-card" id="planeyy-panel">
+            <div class="chatbot-header">
+                <div class="bot-info">
+                    <div class="bot-avatar-icon">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <div>
+                        <h4>Planeyy</h4>
+                        <span class="status-indicator">Online &bull; AI Travel Agent</span>
+                    </div>
+                </div>
+                <button class="bot-close-btn" id="planeyy-close" aria-label="Close Chatbot"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="chatbot-body" id="chat-messages-container">
+                <!-- Welcome Message -->
+                <div class="chat-message bot">
+                    <div class="message-content">
+                        Hello, I am <strong>Planeyy</strong>, your luxury travel counselor. I can answer complex travel questions, recommend hidden gems, or fine-tune your itinerary.
+                    </div>
+                </div>
+                <div class="chat-message bot">
+                    <div class="message-content">
+                        Would you like me to recommend a custom journey based on a specific mood or budget?
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Suggestions prompt chips -->
+            <div class="chatbot-chips">
+                <button type="button" class="prompt-chip" data-prompt="Suggest a romantic hidden gem in Amalfi Coast">🌅 Romantic Gem</button>
+                <button type="button" class="prompt-chip" data-prompt="Family budget friendly itinerary for Bali">🌴 Family Bali</button>
+                <button type="button" class="prompt-chip" data-prompt="Suggest a nature escape trip to Patagonia">🏔️ Patagonia Nature</button>
+                <button type="button" class="prompt-chip" data-prompt="High luxury signature trip to Kyoto Japan">⛩️ Ultra Luxury Kyoto</button>
+            </div>
+
+            <form class="chatbot-input-area" id="chat-form">
+                <input type="text" placeholder="Ask Planeyy a question..." id="chat-user-input" aria-label="Message to Planeyy">
+                <button type="submit" class="chat-send-btn" aria-label="Send Message"><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Floating Navigation Bar -->
+    <div class="mobile-bottom-nav">
+        <a href="#" class="mobile-nav-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="#destinations" class="mobile-nav-item">
+            <i class="fa-solid fa-compass"></i>
+            <span>Explore</span>
+        </a>
+        <a href="#planzz" class="mobile-nav-item highlight">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Planzz</span>
+        </a>
+        <a href="#gallery" class="mobile-nav-item">
+            <i class="fa-solid fa-images"></i>
+            <span>Gallery</span>
+        </a>
+        <a href="#" class="mobile-nav-item" id="mobile-chat-trigger">
+            <i class="fa-solid fa-comments"></i>
+            <span>Planeyy</span>
+        </a>
+    </div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
